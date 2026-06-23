@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HealthPay — EcoCash Digital Wallet</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+
+  <!-- ========== APP SHELL ========== -->
+  <div class="app-shell" id="app">
+
+    <!-- SPLASH -->
+    <div class="splash" id="splash">
+      <div class="splash-logo">
+        <div class="splash-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+        <div class="splash-wordmark">HealthPay</div>
+        <div class="splash-tagline">Powered by EcoCash</div>
+      </div>
+      <div class="splash-loader">
+        <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: LOGIN ===== -->
+    <div class="screen" id="screen-login">
+      <div class="login-hero">
+        <div class="login-logo">
+          <div class="login-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+          <h1>HealthPay</h1>
+          <p>Your EcoCash health wallet</p>
+        </div>
+      </div>
+      <div class="login-body">
+        <h2>Sign in</h2>
+        <p class="login-sub">Enter your EcoCash number to continue</p>
+        <div class="form-group">
+          <label class="form-label">EcoCash Number</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">+263</span>
+            <input class="form-input" id="login-phone" type="tel" placeholder="77 123 4567" maxlength="10" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">PIN</label>
+          <div class="input-suffix-wrap">
+            <input class="form-input" id="login-pin" type="password" placeholder="Enter 4-digit PIN" maxlength="4" />
+            <button class="input-suffix-btn" onclick="togglePinVisibility('login-pin', this)">
+              <i class="ti ti-eye"></i>
+            </button>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="doLogin()">Sign In</button>
+        <p class="login-forgot"><a href="#" onclick="showToast('PIN reset sent via SMS')">Forgot PIN?</a></p>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: HOME / DASHBOARD ===== -->
+    <div class="screen" id="screen-home">
+      <div class="top-bar teal">
+        <div class="top-bar-left">
+          <div class="greeting" id="home-greeting">Good morning,</div>
+          <div class="user-name">Tapiwa Moyo</div>
+        </div>
+        <div class="top-bar-right">
+          <button class="icon-btn" onclick="showNotifications()" aria-label="Notifications">
+            <i class="ti ti-bell"></i>
+            <span class="notif-badge" id="notif-badge">3</span>
+          </button>
+          <button class="icon-btn avatar-btn" onclick="navTo('profile')" aria-label="Profile">
+            <span>TM</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-scroll">
+        <!-- Balance Card -->
+        <div class="balance-card" onclick="navTo('topup')">
+          <div class="balance-label">EcoCash Health Balance</div>
+          <div class="balance-amount">
+            <span class="balance-currency">$</span>
+            <span id="home-balance">420.50</span>
+          </div>
+          <div class="balance-meta">
+            <span class="eco-tag"><i class="ti ti-brand-cashapp"></i> EcoCash Linked</span>
+            <span class="eco-number">+263 77 ••• 4892</span>
+          </div>
+          <div class="balance-tap-hint">Tap to top up</div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-header">
+          <span>Quick Actions</span>
+        </div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="navTo('pay')">
+            <div class="qa-icon amber"><i class="ti ti-credit-card"></i></div>
+            <span>Pay Bill</span>
+          </button>
+          <button class="qa-btn" onclick="navTo('topup')">
+            <div class="qa-icon teal"><i class="ti ti-arrow-bar-to-up"></i></div>
+            <span>Top Up</span>
+          </button>
+          <button class="qa-btn" onclick="navTo('history')">
+            <div class="qa-icon blue"><i class="ti ti-clock-hour-4"></i></div>
+            <span>History</span>
+          </button>
+          <button class="qa-btn" onclick="navTo('claims')">
+            <div class="qa-icon purple"><i class="ti ti-file-invoice"></i></div>
+            <span>Claims</span>
+          </button>
+        </div>
+
+        <!-- Health Services -->
+        <div class="section-header">
+          <span>Health Services</span>
+          <a href="#" class="see-all" onclick="navTo('pay')">Pay now</a>
+        </div>
+        <div class="services-grid">
+          <div class="service-card" onclick="quickPay('Consultation Fee')">
+            <div class="service-icon teal"><i class="ti ti-stethoscope"></i></div>
+            <div class="service-name">Consultation</div>
+            <div class="service-sub">Doctor visits</div>
+          </div>
+          <div class="service-card" onclick="quickPay('Lab Tests')">
+            <div class="service-icon amber"><i class="ti ti-test-pipe"></i></div>
+            <div class="service-name">Lab Tests</div>
+            <div class="service-sub">Blood & pathology</div>
+          </div>
+          <div class="service-card" onclick="quickPay('Pharmacy')">
+            <div class="service-icon blue"><i class="ti ti-pill"></i></div>
+            <div class="service-name">Pharmacy</div>
+            <div class="service-sub">Medications</div>
+          </div>
+          <div class="service-card" onclick="quickPay('Radiology')">
+            <div class="service-icon purple"><i class="ti ti-radioactive"></i></div>
+            <div class="service-name">Radiology</div>
+            <div class="service-sub">X-ray, MRI, CT</div>
+          </div>
+          <div class="service-card" onclick="quickPay('Surgery')">
+            <div class="service-icon coral"><i class="ti ti-bandage"></i></div>
+            <div class="service-name">Surgery</div>
+            <div class="service-sub">Procedure fees</div>
+          </div>
+          <div class="service-card" onclick="quickPay('Dental')">
+            <div class="service-icon green"><i class="ti ti-tooth"></i></div>
+            <div class="service-name">Dental</div>
+            <div class="service-sub">Dental care</div>
+          </div>
+        </div>
+
+        <!-- Insurance Banner -->
+        <div class="insurance-banner" onclick="navTo('claims')">
+          <div class="ins-left">
+            <i class="ti ti-shield-check"></i>
+            <div>
+              <div class="ins-title">Insurance Linked</div>
+              <div class="ins-sub">CIMAS • Medical Aid Active</div>
+            </div>
+          </div>
+          <i class="ti ti-chevron-right ins-arrow"></i>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="section-header">
+          <span>Recent Transactions</span>
+          <a href="#" class="see-all" onclick="navTo('history')">See all</a>
+        </div>
+        <div class="txn-list" id="home-txn-list"></div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: PAY ===== -->
+    <div class="screen" id="screen-pay">
+      <div class="top-bar teal sub-header">
+        <button class="back-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+        <div class="sub-header-title">Pay Medical Bill</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="screen-body">
+        <p class="screen-intro">Pay securely via EcoCash. Receipts sent by SMS.</p>
+
+        <div class="form-group">
+          <label class="form-label">Service type</label>
+          <div class="chip-selector" id="pay-service-chips">
+            <button class="chip active" data-val="Consultation Fee" onclick="selectChip(this,'pay-service-chips')">Consultation</button>
+            <button class="chip" data-val="Lab Tests" onclick="selectChip(this,'pay-service-chips')">Lab Tests</button>
+            <button class="chip" data-val="Pharmacy" onclick="selectChip(this,'pay-service-chips')">Pharmacy</button>
+            <button class="chip" data-val="Radiology" onclick="selectChip(this,'pay-service-chips')">Radiology</button>
+            <button class="chip" data-val="Surgery" onclick="selectChip(this,'pay-service-chips')">Surgery</button>
+            <button class="chip" data-val="Dental" onclick="selectChip(this,'pay-service-chips')">Dental</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Provider / Hospital</label>
+          <input class="form-input" id="pay-provider" type="text" placeholder="e.g. Parirenyatwa Hospital" list="providers-list" />
+          <datalist id="providers-list">
+            <option value="Parirenyatwa Group of Hospitals">
+            <option value="Avenues Clinic">
+            <option value="Lancet Laboratories">
+            <option value="TM Pharmacy">
+            <option value="Sally Mugabe Hospital">
+            <option value="Chitungwiza Central Hospital">
+            <option value="Mpilo Central Hospital">
+            <option value="United Bulawayo Hospitals">
+          </datalist>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Invoice / Reference number</label>
+          <input class="form-input" id="pay-ref" type="text" placeholder="e.g. INV-2026-00842" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Amount (USD)</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">$</span>
+            <input class="form-input with-prefix" id="pay-amount" type="number" min="0.01" step="0.01" placeholder="0.00" oninput="updatePaySummary()" />
+          </div>
+        </div>
+
+        <div class="pay-summary card" id="pay-summary" style="display:none">
+          <div class="summary-row"><span>Amount</span><span id="sum-amount">—</span></div>
+          <div class="summary-row"><span>EcoCash fee (1%)</span><span id="sum-fee">—</span></div>
+          <div class="summary-row total"><span>Total deducted</span><span id="sum-total">—</span></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">EcoCash number</label>
+          <input class="form-input locked" id="pay-phone" type="tel" value="+263 77 ••• 4892" readonly />
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="claim-insurance" />
+            <span>Submit to CIMAS insurance after payment</span>
+          </label>
+        </div>
+
+        <button class="btn-primary" onclick="proceedToPin()">
+          <i class="ti ti-lock"></i> Continue to PIN
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: PIN ===== -->
+    <div class="screen" id="screen-pin">
+      <div class="top-bar teal sub-header">
+        <button class="back-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+        <div class="sub-header-title">Confirm Payment</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="screen-body pin-body">
+        <div class="pin-badge">
+          <i class="ti ti-lock"></i>
+        </div>
+        <h3 class="pin-heading">Enter your EcoCash PIN</h3>
+        <p class="pin-sub" id="pin-amount-label">Paying $0.00</p>
+        <div class="pin-dots" id="pin-dots">
+          <div class="dot" id="d0"></div>
+          <div class="dot" id="d1"></div>
+          <div class="dot" id="d2"></div>
+          <div class="dot" id="d3"></div>
+        </div>
+        <div class="pin-pad">
+          <button class="pin-key" onclick="enterPin('1')">1</button>
+          <button class="pin-key" onclick="enterPin('2')">2</button>
+          <button class="pin-key" onclick="enterPin('3')">3</button>
+          <button class="pin-key" onclick="enterPin('4')">4</button>
+          <button class="pin-key" onclick="enterPin('5')">5</button>
+          <button class="pin-key" onclick="enterPin('6')">6</button>
+          <button class="pin-key" onclick="enterPin('7')">7</button>
+          <button class="pin-key" onclick="enterPin('8')">8</button>
+          <button class="pin-key" onclick="enterPin('9')">9</button>
+          <button class="pin-key ghost"></button>
+          <button class="pin-key" onclick="enterPin('0')">0</button>
+          <button class="pin-key del" onclick="deletePin()"><i class="ti ti-backspace"></i></button>
+        </div>
+        <p class="pin-hint">Your 4-digit EcoCash PIN is required to authorise this payment.</p>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: PROCESSING ===== -->
+    <div class="screen" id="screen-processing">
+      <div class="processing-body">
+        <div class="processing-spinner"><div class="spinner-ring"></div></div>
+        <h3>Processing payment…</h3>
+        <p id="processing-msg">Sending request to EcoCash</p>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: SUCCESS ===== -->
+    <div class="screen" id="screen-success">
+      <div class="screen-body success-body">
+        <div class="success-icon-wrap">
+          <div class="success-icon"><i class="ti ti-check"></i></div>
+        </div>
+        <h2 class="success-title">Payment Successful</h2>
+        <p class="success-sub" id="success-msg">Your payment has been processed.</p>
+
+        <div class="receipt card" id="receipt">
+          <div class="receipt-header">
+            <i class="ti ti-receipt"></i> EcoCash Receipt
+          </div>
+          <div class="receipt-rows">
+            <div class="receipt-row"><span>Transaction ID</span><span id="r-txid" class="mono">—</span></div>
+            <div class="receipt-row"><span>Service</span><span id="r-service">—</span></div>
+            <div class="receipt-row"><span>Provider</span><span id="r-provider">—</span></div>
+            <div class="receipt-row"><span>Reference</span><span id="r-ref" class="mono">—</span></div>
+            <div class="receipt-row"><span>Date &amp; Time</span><span id="r-date">—</span></div>
+            <div class="receipt-row"><span>EcoCash No.</span><span>+263 77 ••• 4892</span></div>
+            <div class="receipt-row"><span>Fee (1%)</span><span id="r-fee">—</span></div>
+            <div class="receipt-row total"><span>Total Paid</span><span id="r-total" class="teal-text">—</span></div>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button class="btn-outline" onclick="shareReceipt()"><i class="ti ti-share"></i> Share Receipt</button>
+          <button class="btn-primary" onclick="finishPayment()">Back to Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: TOP UP ===== -->
+    <div class="screen" id="screen-topup">
+      <div class="top-bar teal sub-header">
+        <button class="back-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+        <div class="sub-header-title">Top Up Wallet</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="screen-body">
+        <p class="screen-intro">Add funds to your health wallet from EcoCash.</p>
+        <div class="form-group">
+          <label class="form-label">Choose amount (USD)</label>
+          <div class="amount-chips" id="topup-chips">
+            <button class="amount-chip" data-val="10" onclick="pickTopup(this)">$10</button>
+            <button class="amount-chip" data-val="25" onclick="pickTopup(this)">$25</button>
+            <button class="amount-chip" data-val="50" onclick="pickTopup(this)">$50</button>
+            <button class="amount-chip" data-val="100" onclick="pickTopup(this)">$100</button>
+            <button class="amount-chip" data-val="200" onclick="pickTopup(this)">$200</button>
+            <button class="amount-chip" data-val="500" onclick="pickTopup(this)">$500</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Or enter custom amount</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">$</span>
+            <input class="form-input with-prefix" id="topup-amount" type="number" min="1" placeholder="0.00"
+              oninput="clearChipSelection()" />
+          </div>
+        </div>
+        <div class="wallet-preview card">
+          <div class="wp-label">New balance after top-up</div>
+          <div class="wp-amount" id="topup-preview">$420.50</div>
+        </div>
+        <button class="btn-primary" onclick="doTopup()">
+          <i class="ti ti-arrow-bar-to-up"></i> Top Up via EcoCash
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: HISTORY ===== -->
+    <div class="screen" id="screen-history">
+      <div class="top-bar teal">
+        <div class="top-bar-left">
+          <div class="greeting">Your</div>
+          <div class="user-name">Transactions</div>
+        </div>
+        <div class="top-bar-right">
+          <button class="icon-btn" onclick="toggleSearch()" aria-label="Search"><i class="ti ti-search"></i></button>
+        </div>
+      </div>
+      <div class="search-bar" id="search-bar" style="display:none">
+        <input class="form-input" id="search-input" type="search" placeholder="Search transactions…" oninput="searchTxns(this.value)" />
+      </div>
+      <div class="filter-bar">
+        <button class="filter-pill active" onclick="filterTxn(this,'all')">All</button>
+        <button class="filter-pill" onclick="filterTxn(this,'payment')">Payments</button>
+        <button class="filter-pill" onclick="filterTxn(this,'topup')">Top-ups</button>
+        <button class="filter-pill" onclick="filterTxn(this,'pending')">Pending</button>
+        <button class="filter-pill" onclick="filterTxn(this,'refund')">Refunds</button>
+      </div>
+      <div class="history-scroll">
+        <div class="month-group">
+          <div class="month-label">June 2026</div>
+          <div class="txn-list" id="history-list"></div>
+        </div>
+        <div class="month-group" id="history-may">
+          <div class="month-label">May 2026</div>
+          <div class="txn-list" id="history-list-may"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: CLAIMS ===== -->
+    <div class="screen" id="screen-claims">
+      <div class="top-bar teal sub-header">
+        <button class="back-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
+        <div class="sub-header-title">Insurance Claims</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="screen-body">
+        <div class="insurance-info card">
+          <div class="ins-info-row">
+            <i class="ti ti-shield-check teal-text"></i>
+            <div>
+              <div class="ins-info-name">CIMAS Medical Aid</div>
+              <div class="ins-info-id">Member No: CIMAS-084-7721</div>
+            </div>
+            <span class="badge green">Active</span>
+          </div>
+          <div class="ins-stats">
+            <div class="ins-stat">
+              <div class="is-label">Annual Limit</div>
+              <div class="is-val">$2,400</div>
+            </div>
+            <div class="ins-stat">
+              <div class="is-label">Used</div>
+              <div class="is-val teal-text">$840</div>
+            </div>
+            <div class="ins-stat">
+              <div class="is-label">Remaining</div>
+              <div class="is-val">$1,560</div>
+            </div>
+          </div>
+          <div class="ins-bar-wrap">
+            <div class="ins-bar-fill" style="width:35%"></div>
+          </div>
+        </div>
+
+        <div class="section-header"><span>Submitted Claims</span></div>
+        <div class="claims-list" id="claims-list"></div>
+
+        <button class="btn-outline" onclick="navTo('pay')">
+          <i class="ti ti-plus"></i> Submit a New Claim
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: PROFILE ===== -->
+    <div class="screen" id="screen-profile">
+      <div class="profile-hero">
+        <div class="profile-avatar">TM</div>
+        <div class="profile-name">Tapiwa Moyo</div>
+        <div class="profile-phone">+263 77 ••• 4892 · EcoCash</div>
+        <div class="profile-since">Member since March 2025</div>
+      </div>
+      <div class="profile-body">
+        <div class="menu-section">
+          <div class="menu-label">Account</div>
+          <div class="menu-list">
+            <div class="menu-item" onclick="showToast('Opening personal details…')">
+              <div class="menu-item-icon teal"><i class="ti ti-id-badge"></i></div>
+              <div class="menu-item-info"><span>Personal Details</span><small>Name, ID, date of birth</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="navTo('claims')">
+              <div class="menu-item-icon green"><i class="ti ti-shield-check"></i></div>
+              <div class="menu-item-info"><span>Health Insurance</span><small>CIMAS • Active</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="showToast('Dependants screen coming soon')">
+              <div class="menu-item-icon blue"><i class="ti ti-users"></i></div>
+              <div class="menu-item-info"><span>Dependants</span><small>Pay for family members</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-label">Payments &amp; EcoCash</div>
+          <div class="menu-list">
+            <div class="menu-item" onclick="showToast('EcoCash number verified')">
+              <div class="menu-item-icon amber"><i class="ti ti-phone"></i></div>
+              <div class="menu-item-info"><span>EcoCash Number</span><small>+263 77 ••• 4892</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="showToast('Saved providers loaded')">
+              <div class="menu-item-icon purple"><i class="ti ti-building-hospital"></i></div>
+              <div class="menu-item-info"><span>Saved Providers</span><small>Parirenyatwa, Avenues…</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="navTo('history')">
+              <div class="menu-item-icon blue"><i class="ti ti-receipt"></i></div>
+              <div class="menu-item-info"><span>Transaction History</span><small>View all past payments</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-label">Security</div>
+          <div class="menu-list">
+            <div class="menu-item" onclick="showToast('PIN change flow launched')">
+              <div class="menu-item-icon coral"><i class="ti ti-lock"></i></div>
+              <div class="menu-item-info"><span>Change PIN</span><small>Update your EcoCash PIN</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="showToast('Notifications preference saved')">
+              <div class="menu-item-icon teal"><i class="ti ti-bell"></i></div>
+              <div class="menu-item-info"><span>Notifications</span><small>SMS &amp; app alerts</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="doLogout()">
+              <div class="menu-item-icon red"><i class="ti ti-logout"></i></div>
+              <div class="menu-item-info"><span>Sign Out</span><small>Log out of HealthPay</small></div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-version">HealthPay v1.0.0 · Powered by EcoCash Zimbabwe</div>
+      </div>
+    </div>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-btn active" id="nav-home" onclick="navTo('home')">
+        <i class="ti ti-home"></i><span>Home</span>
+      </button>
+      <button class="nav-btn" id="nav-pay" onclick="navTo('pay')">
+        <i class="ti ti-credit-card"></i><span>Pay</span>
+      </button>
+      <button class="nav-btn" id="nav-history" onclick="navTo('history')">
+        <i class="ti ti-clock-hour-4"></i><span>History</span>
+      </button>
+      <button class="nav-btn" id="nav-claims" onclick="navTo('claims')">
+        <i class="ti ti-shield-check"></i><span>Claims</span>
+      </button>
+      <button class="nav-btn" id="nav-profile" onclick="navTo('profile')">
+        <i class="ti ti-user"></i><span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast"></div>
+
+    <!-- NOTIFICATION DRAWER -->
+    <div class="drawer-overlay" id="notif-overlay" onclick="closeNotifications()"></div>
+    <div class="drawer" id="notif-drawer">
+      <div class="drawer-handle"></div>
+      <div class="drawer-title">Notifications</div>
+      <div class="notif-items">
+        <div class="notif-item unread">
+          <div class="notif-dot-marker"></div>
+          <div class="notif-item-icon amber"><i class="ti ti-alert-circle"></i></div>
+          <div class="notif-item-body">
+            <div class="ni-title">TM Pharmacy payment pending</div>
+            <div class="ni-sub">$32.50 awaiting EcoCash confirmation</div>
+            <div class="ni-time">2 hours ago</div>
+          </div>
+        </div>
+        <div class="notif-item unread">
+          <div class="notif-dot-marker"></div>
+          <div class="notif-item-icon teal"><i class="ti ti-check-circle"></i></div>
+          <div class="notif-item-body">
+            <div class="ni-title">Payment confirmed</div>
+            <div class="ni-sub">$45.00 to Parirenyatwa Hospital</div>
+            <div class="ni-time">Today at 9:12 AM</div>
+          </div>
+        </div>
+        <div class="notif-item unread">
+          <div class="notif-dot-marker"></div>
+          <div class="notif-item-icon blue"><i class="ti ti-shield-check"></i></div>
+          <div class="notif-item-body">
+            <div class="ni-title">CIMAS claim approved</div>
+            <div class="ni-sub">Lab test claim for $78 approved</div>
+            <div class="ni-time">Yesterday</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-item-icon purple"><i class="ti ti-arrow-bar-to-up"></i></div>
+          <div class="notif-item-body">
+            <div class="ni-title">Top-up received</div>
+            <div class="ni-sub">$200 added to health wallet</div>
+            <div class="ni-time">15 Jun 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /app-shell -->
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/payments.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
